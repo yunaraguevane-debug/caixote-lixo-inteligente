@@ -1,58 +1,113 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>CLI - Caixote Inteligente</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI | Smart Waste Monitor</title>
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>CLI</h1>
-        <p>Caixote do Lixo Inteligente</p>
-        <span id="ligacao">A aguardar ligação ao ESP32...</span>
-    </header>
+<header>
+  <div class="top">
+    <div class="brand">
+      <div class="logo">C</div>
+      <div>
+        <h1>CLI | Caixote Inteligente</h1>
+        <p>Smart Waste Monitoring System</p>
+      </div>
+    </div>
 
-    <main>
+    <div class="connection" id="connection">
+      <span class="dot"></span>
+      A ligar à ESP32...
+    </div>
+  </div>
+</header>
 
-        <section class="sensores">
+<main>
 
-            <div class="cartao">
-                <h2>Nível de enchimento</h2>
-                <p id="nivel">--%</p>
-                <span>Sensor ultrassónico HC-SR04</span>
-            </div>
+  <div class="welcome">
+    <h2>Painel de monitorização</h2>
+    <p>Acompanha o estado do teu caixote em tempo real.</p>
+  </div>
 
-            <div class="cartao">
-                <h2>Qualidade do ar</h2>
-                <p id="gas">--</p>
-                <span>Sensor de gás MQ-2</span>
-            </div>
+  <div class="cards">
 
-        </section>
+    <div class="card" id="cn">
+      <div class="card-top">
+        <span class="card-title">Nível de enchimento</span>
+        <div class="symbol trash">🗑️</div>
+      </div>
 
-        <section class="estado">
-            <h2>Estado do caixote</h2>
-            <p id="estado">A aguardar dados...</p>
-        </section>
+      <div class="value">
+        <span id="nivel">--</span><small> %</small>
+      </div>
 
-        <section class="grafico">
-            <h2>Monitorização em tempo real</h2>
-            <canvas id="grafico" width="700" height="300"></canvas>
-        </section>
+      <span class="status normal" id="en">A aguardar</span>
 
-    </main>
+      <div class="progress">
+        <div class="bar" id="nivelbar"></div>
+      </div>
+    </div>
 
-    <footer>
-        <p>Projeto CLI - DEEC | Universidade de Coimbra</p>
-    </footer>
+    <div class="card" id="cg">
+      <div class="card-top">
+        <span class="card-title">Deteção de gás</span>
+        <div class="symbol gas-icon">♨️</div>
+      </div>
 
-    <script src="script.js"></script>
+      <div class="value">
+        <span id="gas">--</span><small> %</small>
+      </div>
 
+      <span class="status normal" id="eg">A aguardar</span>
+
+      <div class="progress">
+        <div class="bar gasbar" id="gasbar"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-title">
+    <h3>Histórico dos sensores</h3>
+    <span class="live">● TEMPO REAL</span>
+  </div>
+
+  <div class="chart-card">
+    <div class="legend">
+      <span><i class="blue-dot"></i> Nível de enchimento</span>
+      <span><i class="orange-dot"></i> Gás</span>
+    </div>
+
+    <canvas id="graf" width="900" height="300"></canvas>
+  </div>
+
+  <div class="section-title">
+    <h3>Informações do sistema</h3>
+  </div>
+
+  <div class="info">
+    <div class="info-box">
+      <span>Última atualização</span>
+      <strong id="hora">A aguardar dados...</strong>
+    </div>
+
+    <div class="info-box">
+      <span>Comunicação</span>
+      <strong id="estadoLigacao">A estabelecer ligação</strong>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  CLI - Caixote do Lixo Inteligente<br>
+  Sistema de monitorização IoT
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
