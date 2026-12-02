@@ -1,10 +1,10 @@
 :root {
-  --bg: #f4f7f5;
-  --card: #ffffff;
-  --green: #168653;
-  --dark: #173c2d;
-  --muted: #78877e;
-  --border: #e5ece7;
+  --fundo: #f4f7f5;
+  --cartao: #ffffff;
+  --verde: #168653;
+  --escuro: #173c2d;
+  --cinza: #78877e;
+  --borda: #e5ece7;
 }
 
 * {
@@ -14,7 +14,7 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: var(--bg);
+  background: var(--fundo);
   color: #20352a;
 }
 
@@ -95,7 +95,7 @@ main {
 
 .welcome p {
   margin: 0;
-  color: var(--muted);
+  color: var(--cinza);
   font-size: 13px;
 }
 
@@ -106,10 +106,10 @@ main {
 }
 
 .card {
-  background: var(--card);
+  background: var(--cartao);
   padding: 22px;
   border-radius: 17px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--borda);
   box-shadow: 0 4px 15px #183c2b08;
 }
 
@@ -121,7 +121,7 @@ main {
 
 .card-title {
   font-size: 14px;
-  color: var(--muted);
+  color: var(--cinza);
   font-weight: bold;
 }
 
@@ -146,12 +146,12 @@ main {
   font-size: 38px;
   font-weight: bold;
   margin: 20px 0 12px;
-  color: var(--dark);
+  color: var(--escuro);
 }
 
 .value small {
   font-size: 16px;
-  color: var(--muted);
+  color: var(--cinza);
 }
 
 .status {
@@ -213,13 +213,13 @@ main {
 
 .live {
   font-size: 11px;
-  color: var(--green);
+  color: var(--verde);
   font-weight: bold;
 }
 
 .chart-card {
   background: white;
-  border: 1px solid var(--border);
+  border: 1px solid var(--borda);
   border-radius: 17px;
   padding: 18px;
   box-shadow: 0 4px 15px #183c2b08;
@@ -230,7 +230,7 @@ main {
   gap: 20px;
   flex-wrap: wrap;
   font-size: 12px;
-  color: var(--muted);
+  color: var(--cinza);
   margin-bottom: 15px;
 }
 
@@ -269,7 +269,7 @@ canvas {
 
 .info-box {
   background: white;
-  border: 1px solid var(--border);
+  border: 1px solid var(--borda);
   padding: 16px;
   border-radius: 13px;
 }
@@ -277,7 +277,7 @@ canvas {
 .info-box span {
   display: block;
   font-size: 11px;
-  color: var(--muted);
+  color: var(--cinza);
   margin-bottom: 7px;
 }
 
